@@ -64,10 +64,14 @@ create_link() {
 PACKAGES=(
     gcc
     tmux
-    neovim
     fzf
     i3
     alacritty
+    ripgrep
+    fd-find
+    luarocks
+    nodejs
+    npm
 )
 
 # Install each package in the list
@@ -76,13 +80,27 @@ for pkg in "${PACKAGES[@]}"; do
     install_package "$pkg"
 done
 
+# Install a newer version of neovim that is in the apt repository
+tmp_dir=$(mktemp -d)
+curl -Lo "$tmp_dir/nvim-linux-x86_64.tar.gz" https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+sudo tar -C /opt -xzf "$tmp_dir/nvim-linux-x86_64.tar.gz"
+sudo rm -rf /opt/nvim
+rm -rf "$tmp_dir"
+
+# Add nvim to the PATH
+echo 'export PATH=$PATH:/opt/nvim-linux-x86_64/bin' >> ~/.bashrc
+
+# 
+
 # Create symlinks to link dotfiles
 
 TOP=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 
 create_link $TOP/.config/tmux ~/.config/tmux
 create_link $TOP/.config/nvim ~/.config/nvim
+create_link $TOP/.config/i3 ~/.config/i3
+create_link $TOP/.config/i3status-rust ~/.config/i3status-rust
+create_link $TOP/.config/alacritty ~/.config/alacritty
 
 echo "alias gis='git status'" >> ~/.bashrc
 source ~/.bashrc
-
