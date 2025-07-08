@@ -6,11 +6,8 @@ return {
             suggestion = {
                 auto_trigger = true,
                 keymap = {
-                    accept = "<C-a>",
+                    accept = "<leader>a",
                 }
-            },
-            filetypes = {
-                bash = true,
             },
         })
     end
