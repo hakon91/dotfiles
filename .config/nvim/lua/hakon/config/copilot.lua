@@ -6,7 +6,7 @@ return {
             suggestion = {
                 auto_trigger = true,
                 keymap = {
-                    accept = "<leader>a",
+                    accept = "<C-j>",
                 }
             },
         })
