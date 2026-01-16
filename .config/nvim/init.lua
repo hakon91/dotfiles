@@ -13,7 +13,8 @@ end
 -- So the plan is to move everything to standalone (will rename later)
 require('standalone')
 if jit.os == 'Windows' then
-    require('windows')
+    require('hakon')
+    ---require('windows')
 else
     require('hakon')
 end
