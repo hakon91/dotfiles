@@ -23,6 +23,7 @@ vim.keymap.set('v', '<C-_>', '<Esc>:normal gvgc<CR>')
 vim.keymap.set("n", "<leader>em", vim.diagnostic.open_float)
 vim.keymap.set("n", "<leader>en", vim.diagnostic.goto_next)
 vim.keymap.set("n", "<leader>ep", vim.diagnostic.goto_prev)
+vim.keymap.set("n", "<leader>ea", vim.lsp.buf.code_action)
 -- Copy lsp message
 -- This is still working progress
 -- vim.api.nvim_set_keymap('n', '<leader>ec', [[:lua YankDiagnosticError()<CR>]],
@@ -58,8 +59,6 @@ end
 -- Format entire file
 vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
 
-vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
-vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 
@@ -95,6 +94,8 @@ vim.keymap.set('n', "gp", '<cmd>lua vim.diagnostic.goto_prev()<CR>')
 vim.keymap.set('n', "gn", '<cmd>lua vim.diagnostic.goto_next()<CR>')
 vim.keymap.set('n', "tr", '<cmd>lua vim.lsp.buf.document_symbol()<CR>')
 vim.keymap.set('i', "<C-Space>", '<cmd>lua vim.lsp.buf.completion()<CR>')
+-- I know this is clagnd specific, will fix later
+vim.keymap.set("n", "<A-o>", "<cmd>LspClangdSwitchSourceHeader<cr>")
 
 -- Debugging
 vim.keymap.set("n", "<leader>bb", "<cmd>lua require'dap'.toggle_breakpoint()<cr>")
